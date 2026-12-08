@@ -211,7 +211,10 @@ export default function GenerateBillPage() {
   return (
     <div
       style={{
-        height: '100%',
+        height: '100dvh',
+        boxSizing: 'border-box',
+        display: 'flex',
+        flexDirection: 'column',
         overflowY: 'auto',
         background: '#f5f0e8',
         fontFamily: "'Jost',sans-serif",
@@ -316,14 +319,24 @@ export default function GenerateBillPage() {
 
       <div
         style={{
+          flex: 1,
+          minHeight: 240,
           background: '#fff',
           border: '1px solid #ede5d6',
           borderRadius: 12,
-          overflowX: 'auto',
+          overflow: 'auto',
         }}
       >
         <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 900 }}>
-          <thead>
+          <thead
+            style={{
+              position: 'sticky',
+              top: 0,
+              zIndex: 1,
+              background: '#fff',
+              boxShadow: '0 1px 0 #f0e8d8',
+            }}
+          >
             <tr>
               <th style={th}>Bill No</th>
               <th style={th}>Date</th>

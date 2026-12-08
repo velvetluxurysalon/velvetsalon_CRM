@@ -282,9 +282,24 @@ const buildWhatsAppMessage = (cat: NotifCategory, n: NotifItem) => {
         ? `Hi ${first}, your membership at ${SALON_NAME} has expired. Renew now to keep enjoying your benefits!`
         : `Hi ${first}, your membership at ${SALON_NAME} ${n.detail.toLowerCase()}. Renew soon to keep your benefits!`;
     case 'rebooking':
-      return `Hi ${first}, it's time for your next visit to ${SALON_NAME}! Book your appointment today. ✨`;
     case 'inactive':
-      return `Hi ${first}, we miss you at ${SALON_NAME}! Come back soon — we have something special for you. 💛`;
+      return [
+        `Dear ${n.name.trim() || 'Customer'},`,
+        '',
+        'We hope you are doing well.',
+        '',
+        'It has been some time since your last visit to VELVET. We would be happy to welcome you again.',
+        '',
+        'Please book your next appointment at your convenience using the link below:',
+        '',
+        'https://velvetluxurysalon.in/contact',
+        '',
+        'We look forward to seeing you again!',
+        '',
+        'Warm regards,',
+        '*VELVET Premium Unisex Salon*',
+        'Luxury • Beauty • Wellness',
+      ].join('\n');
   }
 };
 
